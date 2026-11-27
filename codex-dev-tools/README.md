@@ -2,6 +2,8 @@
 
 Structured filesystem and web tools exposed as a Codex plugin with a bundled stdio MCP server.
 
+> 项目总览、完整文档和安装说明见仓库根目录 [README.md](../README.md)。
+
 > The earlier `Connection for host ID local not found` crash came from the local-marketplace plugin-detail flow used during setup. Install and refresh this plugin only with the CLI commands below; do not open the plugin detail page as part of the install flow.
 
 ## Tools

@@ -10,9 +10,8 @@ migration-backup/
 # Logs
 *.log
 
-# Coverage and build output
+# Coverage and temporary build output
 coverage/
-dist/
 build/
 
 # OS and editor files

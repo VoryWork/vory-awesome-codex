@@ -2,9 +2,9 @@
   "mcpServers": {
     "codex_dev_tools": {
       "command": "node",
-      "cwd": "D:/source/codexOps/codex-dev-tools",
+      "cwd": "./",
       "args": [
-        "server/index.mjs"
+        "./dist/index.mjs"
       ],
       "env_vars": [
         "PATH",

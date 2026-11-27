@@ -9,8 +9,9 @@
     "node": ">=20"
   },
   "scripts": {
+    "build": "node scripts/build.mjs",
     "test": "node tests/smoke.mjs",
-    "check": "node --check server/index.mjs && node --check server/fs-tools.mjs && node --check server/web-tools.mjs && node --check server/package-info.mjs && npm test"
+    "check": "node --check server/index.mjs && node --check server/fs-tools.mjs && node --check server/web-tools.mjs && node --check server/package-info.mjs && node --check scripts/build.mjs && npm run build && npm test"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -18,5 +19,8 @@
     "iconv-lite": "^0.7.3",
     "turndown": "^7.2.5",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

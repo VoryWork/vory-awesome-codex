@@ -21,29 +21,56 @@ Successful tool calls return compact Markdown or plain text instead of pretty-pr
 
 All MCP tools default to `prompt` approval mode. Full-access mode can bypass these prompts; normal modes require explicit approval.
 
-## Plugin Install
+## Requirements
 
-The source and marketplace stay in the workspace:
+- Codex CLI or Codex desktop with plugin support.
+- Node.js 20 or newer available as `node` on `PATH`.
+- Git when installing from a Git-hosted marketplace.
 
-```text
-D:\source\codexOps
-├── .agents\plugins\marketplace.json
-└── codex-dev-tools\
-```
+Consumers do not need to run `npm install`. The distributable `dist/index.mjs` is bundled with the MCP server dependencies.
 
-Register the local marketplace and install the plugin through the CLI:
+## Install
+
+### From a Git marketplace
+
+Use the repository root, not the `codex-dev-tools` subfolder, because the marketplace file lives at `.agents/plugins/marketplace.json`.
 
 ```powershell
-codex plugin marketplace add D:\source\codexOps
+codex plugin marketplace add <owner>/<repo> --ref main
 codex plugin add codex-dev-tools@codex-ops-local --json
 ```
 
-Verify the plugin and its bundled MCP server:
+HTTPS and SSH Git URLs are also supported:
+
+```powershell
+codex plugin marketplace add https://github.com/<owner>/<repo>.git --ref main
+codex plugin marketplace add git@github.com:<owner>/<repo>.git --ref main
+```
+
+### From a local clone
+
+```powershell
+git clone <repo-url> codexOps
+cd codexOps
+codex plugin marketplace add .
+codex plugin add codex-dev-tools@codex-ops-local --json
+```
+
+### Verify
 
 ```powershell
 codex plugin list --marketplace codex-ops-local
 codex mcp get codex_dev_tools
 ```
+
+`codex mcp get` should show:
+
+```text
+cwd:  <installed plugin cache>/./
+args: ["./dist/index.mjs"]
+```
+
+Start a new Codex chat after installing so the plugin tools and skills are loaded.
 
 Installed cache:
 
@@ -57,22 +84,28 @@ The routing skill is installed at:
 ~/.codex/skills/codex-dev-tools-routing/SKILL.md
 ```
 
-Restart Codex or start a new chat after installing or refreshing the plugin.
-
 ## Refresh After Source Changes
 
+Rebuild the bundle before reinstalling:
+
 ```powershell
+cd D:\source\codexOps\codex-dev-tools
+npm run build
 codex plugin remove codex-dev-tools@codex-ops-local --json
 codex plugin add codex-dev-tools@codex-ops-local --json
 ```
 
-## Verify
+## Development
 
 ```powershell
 cd D:\source\codexOps\codex-dev-tools
+npm ci
+npm run build
 npm run check
 npm audit --omit=dev --audit-level=high
 ```
+
+`npm run check` validates the source files, rebuilds `dist/index.mjs`, and runs the MCP smoke tests.
 
 ## Source Layout
 
@@ -80,6 +113,10 @@ npm audit --omit=dev --audit-level=high
 codex-dev-tools/
 ├── .codex-plugin/plugin.json
 ├── .mcp.json
+├── dist/
+│   └── index.mjs          # committed, self-contained MCP bundle
+├── scripts/
+│   └── build.mjs
 ├── server/
 │   ├── fs-tools.mjs
 │   ├── index.mjs

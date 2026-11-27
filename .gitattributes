@@ -11,3 +11,5 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.ps1 text eol=crlf
+
+codex-dev-tools/dist/** linguist-generated=true -whitespace

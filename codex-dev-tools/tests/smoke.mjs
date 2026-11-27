@@ -205,6 +205,7 @@ try {
   const packageLock = JSON.parse(await fs.readFile(path.join(pluginRoot, 'package-lock.json'), 'utf8'));
   const pluginJson = JSON.parse(await fs.readFile(path.join(pluginRoot, '.codex-plugin', 'plugin.json'), 'utf8'));
   const mcpConfig = JSON.parse(await fs.readFile(path.join(pluginRoot, '.mcp.json'), 'utf8'));
+  const marketplaceConfig = JSON.parse(await fs.readFile(path.join(pluginRoot, '..', '.agents', 'plugins', 'marketplace.json'), 'utf8'));
   assert.equal(packageJson.version, '0.2.0');
   assert.equal(packageLock.version, packageJson.version);
   assert.equal(packageLock.packages[''].version, packageJson.version);
@@ -215,6 +216,9 @@ try {
     mcpConfig.mcpServers.codex_dev_tools.default_tools_approval_mode,
     'prompt'
   );
+  assert.equal(marketplaceConfig.name, 'vory-awesome-codex');
+  assert.equal(marketplaceConfig.plugins[0].name, 'codex-dev-tools');
+  assert.equal(marketplaceConfig.plugins[0].source.path, './codex-dev-tools');
 
   const transport = new StdioClientTransport({
     command: process.execPath,

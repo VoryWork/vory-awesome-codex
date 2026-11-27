@@ -37,7 +37,7 @@ Use the repository root, not the `codex-dev-tools` subfolder, because the market
 
 ```powershell
 codex plugin marketplace add <owner>/<repo> --ref main
-codex plugin add codex-dev-tools@codex-ops-local --json
+codex plugin add codex-dev-tools@vory-awesome-codex --json
 ```
 
 HTTPS and SSH Git URLs are also supported:
@@ -53,13 +53,13 @@ codex plugin marketplace add git@github.com:<owner>/<repo>.git --ref main
 git clone <repo-url> codexOps
 cd codexOps
 codex plugin marketplace add .
-codex plugin add codex-dev-tools@codex-ops-local --json
+codex plugin add codex-dev-tools@vory-awesome-codex --json
 ```
 
 ### Verify
 
 ```powershell
-codex plugin list --marketplace codex-ops-local
+codex plugin list --marketplace vory-awesome-codex
 codex mcp get codex_dev_tools
 ```
 
@@ -75,7 +75,7 @@ Start a new Codex chat after installing so the plugin tools and skills are loade
 Installed cache:
 
 ```text
-~/.codex/plugins/cache/codex-ops-local/codex-dev-tools/<version>/
+~/.codex/plugins/cache/vory-awesome-codex/codex-dev-tools/<version>/
 ```
 
 The routing skill is installed at:
@@ -91,8 +91,8 @@ Rebuild the bundle before reinstalling:
 ```powershell
 cd D:\source\codexOps\codex-dev-tools
 npm run build
-codex plugin remove codex-dev-tools@codex-ops-local --json
-codex plugin add codex-dev-tools@codex-ops-local --json
+codex plugin remove codex-dev-tools@vory-awesome-codex --json
+codex plugin add codex-dev-tools@vory-awesome-codex --json
 ```
 
 ## Development

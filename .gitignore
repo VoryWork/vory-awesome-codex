@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Local migration and recovery artifacts
+migration-backup/
+*.bak
+*.old
+*.tmp
+
+# Logs
+*.log
+
+# Coverage and build output
+coverage/
+dist/
+build/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

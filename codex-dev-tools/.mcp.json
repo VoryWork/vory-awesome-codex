@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "codex_dev_tools": {
+      "command": "node",
+      "cwd": "D:/source/codexOps/codex-dev-tools",
+      "args": [
+        "server/index.mjs"
+      ],
+      "env_vars": [
+        "PATH",
+        "HOME",
+        "USERPROFILE",
+        "APPDATA",
+        "LOCALAPPDATA",
+        "TEMP",
+        "TMP"
+      ],
+      "startup_timeout_sec": 20,
+      "tool_timeout_sec": 120,
+      "default_tools_approval_mode": "prompt"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "codex-dev-tools",
+  "version": "0.2.0",
+  "description": "Structured local filesystem and web tools for Codex.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node tests/smoke.mjs",
+    "check": "node --check server/index.mjs && node --check server/fs-tools.mjs && node --check server/web-tools.mjs && node --check server/package-info.mjs && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cheerio": "^1.2.0",
+    "iconv-lite": "^0.7.3",
+    "turndown": "^7.2.5",
+    "zod": "^4.6.7"
+  }
+}

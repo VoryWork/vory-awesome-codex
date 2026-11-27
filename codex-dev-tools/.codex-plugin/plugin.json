@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "name": "codex-dev-tools",
+  "mcpServers": "./.mcp.json",
+  "description": "Structured filesystem and web tools for Codex. Read, write, replace, patch, list, and fetch without relying on shell text manipulation.",
+  "author": {
+    "name": "Local"
+  },
+  "license": "MIT",
+  "keywords": [
+    "filesystem",
+    "web",
+    "patch",
+    "mcp",
+    "developer-tools"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Dev Tools",
+    "shortDescription": "Structured file and web operations",
+    "longDescription": "Adds structured tools for reading and writing files, exact replacements, unified patches, directory listing, and readable web extraction. Designed to replace shell-based file inspection and static web fetching.",
+    "developerName": "Local",
+    "category": "Engineering",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Web"
+    ],
+    "defaultPrompt": [
+      "Read this URL and summarize the page",
+      "Read and update the selected source files using structured tools"
+    ],
+    "brandColor": "#10A37F"
+  }
+}
